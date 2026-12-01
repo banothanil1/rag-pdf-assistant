@@ -1,0 +1,184 @@
+Generative ai(23-11-2026)(praise the lord)
+==========================================
+** vectore databases includes the databases like pincone,chromadb etc
+** generative ai generates the new data based on the trained data. it can generate text,image,vedio etc as data output
+** input which we are giving is known as unstructured data. generative ai itself is  a very huge topic it includes the models like generative image model,and generative text model,audio model etc (google has the api to convert audio to text)
+
+**ai --> ml--> deeplearning--> gen ai generative ai is a subset of deeplearning.
+
+** discriminative model means a supervised ml model and generative model means a unsupervised data with some extra logics top on it.
+
+** Large Language Models (LLMs) are foundational machine learning models that use deep learning algorithms to process and understand natural language.
+They are trained on massive amounts of text data to learn patterns and entity relationships in the language.
+An LLM is a language model responsible for performing tasks such as: Text-to-text generation , Text-to-image generation, Image-to-text generation.
+
+** the traditional ml models only used to do the sentiment analysis and text summarization and other model for text translation. but llm can do all.
+
+** generative ai pipeline : 1.Data acquisition 2. Data preparation 3. Feature engineering 4.modeling 5.evaluation 6.Deployment 7.monitoring.
+
+DATA ACQUASITION
+================
+** collect it from excel,pdf,xml etc. otherwise apis,databases, otherwise prepare data using large language models doing text augmentation,image augmentation etc.
+** data augmentation means replacing with synonims they are different like text and image augmentation. and make sure it has some meanining.
+
+DATA PREPARATION
+================
+** 1.cleanup html, emoji, spellmistakes. 2. basic preprocessing: means sent or word level tokenization. optional preprocessing: means stopword removal,steamming(less used),lemmatization(most used),punctuation removal,lower cases, language detection.
+
+** advanced preprocessing: pos tagging etc.
+
+FEATURE ENGINEERING
+===================
+** converting tokens to vectores using tfids,onehot,bagofwords,word2vect,transformer model
+
+MODELLING
+=========
+** means training the data to the model. you can choose different like paid (available over cloud dont need to install in local) and open source(need good cpu,gpu,memory and deploye to the cloud)
+
+EVALUATION
+==========
+** instrinsive: means after training need to check using performance metric like precison,recall,r2_score.
+** extrinsive: after deployed over server then like how feedback works in chatgpt.
+** and final steps would be deployment and monitoring.
+
+** text blob is used to correct if any spell mistakes in document or corpus.
+
+** wordTokenizer and sentTokenizer present in punkt. donwlaod it from from nltk.tokenize import wordTokenizer,sentTokenizer and import nltk and nltk.donwlaod('punkt')
+
+** for passing the audio to nueral network you can pass tabular data as it contains ie frequency and decibals data as input and can predict the values.
+
+** if using onehot encoding for text to vectore then you might get the out of vocabulary and larger nuerons size if the vocabulary is large with a large sparse matrix which would cause the overfitting problem. it also not captures the semantic meaning.
+
+** bow(bag of words) works on counting basis ie. its used in small applications like sentiment analysis ie classification related tasks.again this also not captures the semantic meaning.and increase the computational.
+
+** using n-gram n will the number of words at a time we take a vocabulary.use case 
+    1. the movie is very good
+    2. the movie is not very good
+
+** using tf ids you are not assigning any zeros it contains alteast some value for each word. and it fails to handle the semantic meaning.
+
+** word2vect is the better approach to capture the semantic meaning as its performs the feature extraction and clusters the words and based on cosine similarity.and word2vect is present inside gensim library.
+
+** plotly express is the library which you can use for analysing the 3d data.
+
+** machine learning models dont give the accuaracy well. whereas deep learning models like large language model they gives the better accuaracy.
+
+** to know what all open llm models present just visit the open-llms github repository.
+
+** if you want to use some commercial model they will cost money. but if you want to use open models like claude,mistral using huggiface then their size is large like 40gb which is too heavy.if commmercial used then you can use their plateforms to finetune your model.
+
+** their are two types of prompt designs one is zero shot learning ie simple questions and other is few shot learning which you pass questions along with examples.
+
+** transformers use the multihead attension. to understand go through jalammar.github.io website.
+
+** how chatgpt created and it has 3 stages: 1.feeded all internet data 2.supervised fine tunning(human agent -->deeplearning agent-->dl agent response will be re-trained) 3.Reinforcement fine tuning(human agent -->deeplearning agent (agent response ranking given by human agent and model learns based on feedback and adjust itself))
+
+** hugging face has so many model inside it. using which you can perform any gen ai,computer vision related projects.
+
+** in hugging face we will be mostly learning about below thing.
+        1.pipeline(need to create pipeline with the transformer library)
+        2.nlp task(what all nlp tasks we can perform)
+        3.tokenization (whatever text preprocessing and embedding will be doing that will be done through this only.)
+        4.dataset and spaces(different datasets availbale and hf also gives some paid space to fine fune the data)
+        5.fine tuning
+        6.projects
+
+** their are two types of models one lm(langugage model performs only one task at a time like sentiment analysis, text classification etc) and llm(large language model performs all types of tasks).
+
+** using autoTokinzer from transformer we can convert to cursor to word vectore and ids vectore and encode and decode as well.
+
+** from transformers import TrainingArguments used to set the training configuration.
+
+
+** steps for the transformer based fine tuning
+    1.preprocess and convert the text to vector using autoTokinzer
+    2.set the training arguments using TrainingArguments library
+    3.load the model and training lib and set the training configuration
+    4. once training config set start training model
+    5.also save the model and tokenizer for future use.
+
+** accelerate library is used to accelerate the gpu process accessing the cuda.if gpu present in system then try to use it using pytorch rather then using cpu. default it only uses cpu.
+
+** data collator library is used to load the data into cpu or gpu in batchwise to prevent the load on cpu.
+
+** some different kind of models we use different kind of metric to check the scores.like for text summarization we use rougescore metrics.
+
+** using the diffuser libary from huggingface you can convert text to image. and the model which we use here is a multi model large language model.you can finetune any model and you can post it in huggiface hub.
+
+** Dalle 2 is the open ai famous text to image conversion plateform.
+
+** open ai key which you can use for multiple projects at a time.
+
+** If you're comparing providers for a learning project, Google's Gemini API has a free tier that may suit you better.
+
+** chat completion model can take the multiple chats at a time and give the answer to all chats. and chat model is just takes one input chat and gives the output.
+
+**if you want to connect any third party api with llm for learning you can refer to the Rapid website which provides so endpoints.
+
+** using whisper openai model you can do the audio to text conversion.
+
+** VECTOR DATABASE **
+
+** Problem: Traditional databases search by exact match or keyword, not by meaning.
+
+Embeddings: A model turns text or images into vectors. Similar meanings sit close together.
+
+Workflow: Chunk documents, embed them, and store them with metadata. Embed the query with the same model, then return the nearest chunks by cosine similarity.
+
+Indexing (the distance problem): Comparing a query against every vector is exact but slow at scale. ANN indexes find approximately nearest vectors much faster.
+
+HNSW: layered graph, fast and accurate, memory-heavy.
+IVF: clusters vectors and searches only the nearest clusters.
+PQ: compresses vectors to save memory.
+
+Tools: Chroma, FAISS, pgvector, Pinecone, Qdrant.
+
+Use: RAG and agent memory.
+
+Tips: Chunk carefully, and use hybrid search for exact terms.
+
+Use cases:
+===========
+Long-term memory for LLMs: store past conversations and facts, and retrieve them when relevant.
+Semantic search: search by the meaning of the context, not just keywords.
+Similarity search: find similar text, images, videos, or audio.
+Recommendation engines: recommend items whose vectors are close to what a user liked.
+
+** for vectordatabase you can use the articles present inside the https://www.dropbox.com/s/vs6ocyvpzzncvwh/new_articles.zip and upzip all of them to get all the articles saved in a folder.
+
+** generally openai takes input as 4097 only. chunks overlap will help to understand the model which is previous chunk and what is the next chunk.
+
+** if you want to dataabase ie vectore database make a zip file of existing database and run the delete database command.so that if any data needed in future you can get it unzipping the db again.
+
+** langchain is already integrated with the llm like openai. you again dont have to write the chat_completion or chat llm kind of code where you manually query the model. since langchain is already integrated openai llm model it autometically does that.
+
+** prompts is nothing but it is used to give the prompts dynamically. chain is nothing but combining both prompts and the llm model together called chain.
+
+** sequential chains is used to connect for prompt with another prompt and the output one prompt goes input to the other chain. simple chain is used to create the chain rule.
+
+** Simple (sequential) chain: in Chain 1's output feeds chain 2, and so on. Only the final output comes back.
+
+** for Getting every chain's output Use RunnablePassthrough.assign. Each step adds its output to a dictionary under a key you name.
+
+** ConversationBufferMemory:	Stores all messages	Short conversations
+
+** ConversationBufferWindowMemory:	Keeps only the last k messages	Long chats where you need to cut cost
+
+** ConversationSummaryMemory:	Keeps a running summary of older messages	Very long chats, at the cost of extra LLM calls to write the summary
+
+** A DataFrame agent lets you ask questions about pandas data in plain English. The LLM writes pandas code, runs it, reads the result and answers. A multi-DataFrame agent is the same agent given several DataFrames, so it can compare, join and combine them.
+
+** The agent works with a single DataFrame or a list of DataFrames, generating and executing Python code through an LLM. 
+deepwiki
+
+** CharacterTextSplitter is the simplest one. It splits the text on a single separator, which is "\n\n" (blank line) by default, and then merges the pieces until they reach the chunk size. It measures size in characters. The drawback is that if there is no separator inside a very long paragraph, the chunk can be bigger than your chunk_size, because it will not cut the text any other way. Use it for clean, simple text with clear paragraph breaks.(splitter = CharacterTextSplitter(separator="\n\n", chunk_size=500, chunk_overlap=50))
+
+** RecursiveCharacterTextSplitter is the one most people use, and the best default for RAG. It tries a list of separators in order: first paragraphs ("\n\n"), then lines ("\n"), then spaces (" "), then single characters. If a chunk is still too big after splitting on paragraphs, it moves to the next separator and splits again, and so on. This keeps paragraphs and sentences together as much as possible, and chunks stay within the size limit. It works well for PDFs, articles, and books.(splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200))
+
+** TokenTextSplitter measures size in tokens instead of characters. LLMs and embedding models work with tokens, not characters, so this gives you the most accurate control over the model's context limit and your cost. Splitting is done purely by token count, so it can cut in the middle of a sentence. By default it uses the tiktoken library, so install it, or use a Hugging Face tokenizer instead if you want to avoid tiktoken.
+
+** before converting chunks to tokens convert each chunk to the document format(recommended way to do using Docume from langchain_classic.docstore.document import Document)
+
+**The refine template is the second prompt in a two-step pattern for working with long documents. A document is too big to send to the LLM in one go, so you split it into chunks and handle them one by one. The first prompt template creates the initial list of questions from the first chunk. The refine template then takes that existing list and improves it using the next chunk, repeating this until all chunks are used. The questions get better and more complete with every step.
+
+** 
