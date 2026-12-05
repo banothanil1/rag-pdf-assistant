@@ -181,4 +181,21 @@ deepwiki
 
 **The refine template is the second prompt in a two-step pattern for working with long documents. A document is too big to send to the LLM in one go, so you split it into chunks and handle them one by one. The first prompt template creates the initial list of questions from the first chunk. The refine template then takes that existing list and improves it using the next chunk, repeating this until all chunks are used. The questions get better and more complete with every step.
 
-** 
+** if you want to login to the huggingface then you have to key the api key and login whenever you are accessing any llm model.
+
+** whenever doing the generative ai project always first afhal go with the pretrained model only. if pretrained model doesnt have the data then go with rag application. if rag application is not giving the proper response then that time go with the fine tuning. but directly dont with the fine tuning it requires too much resource to fine tune.
+
+** peft: parameter efficient fine tuning. using this you can use the model whicha are of high billion parameters to make finetune easy. lora and qlora techquines and do the quantatizatin and help to do the finetuning.
+
+
+** llamma index is a open source framework similar to langchain which is used to build the generative ai applications. it is used to work with unstructured,structured, and semi structured data.
+
+** simpleDIrectoryreader library from llamma index helps to reads all extension type pdfs and any files. but in langchain pypdf loads only pdfs that the diff.
+
+** servicecontext library in llama_index is used for the chunking where as in langchain we used something called RecursiveCharacterTextSplitter,CharacterTextSplitter,TokenTextSplitter.
+
+** VectoreStoreIndex library from llama_index helps to change the documents to chunks.
+
+** you can also try to integrate the opensource models like mistral and its embedding model from huggingface using the llamma_index.
+
+**
